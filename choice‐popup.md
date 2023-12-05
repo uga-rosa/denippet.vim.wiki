@@ -8,10 +8,19 @@ Here's the gist
 - Close the popup on `DenippetNodeLeave` if it is open, and enable auto-completion plugin.
 - Update the highlight on `DenippetChoiceSelected`.
 
-```lua
-local Popup = {
-  nsid = vim.api.nvim_create_namespace("denippet_choice_popup"),
-}
+```lua                                                   
+---@class Popup
+---@field nsid number
+---@field buf? number
+---@field win? number
+---@field extmark? number
+local Popup = {}
+                                                                       
+function Popup.new()
+  return setmetatable({
+    nsid = vim.api.nvim_create_namespace("denippet_choice_popup"),
+  }, { __index = Popup })
+end
                                                                        
 function Popup:open(node)
   self.buf = vim.api.nvim_create_buf(false, true)
@@ -55,6 +64,8 @@ function Popup:close()
   end
 end
                                                                        
+local popup = Popup.new()
+                                                                       
 local group = vim.api.nvim_create_augroup("denippet_choice_popup", {})
 vim.api.nvim_create_autocmd("User", {
   group = group,
@@ -63,7 +74,7 @@ vim.api.nvim_create_autocmd("User", {
     local node = vim.b.denippet_current_node
     if node and node.type == "choice" then
       vim.fn["ddc#custom#patch_global"]("ui", "none")
-      Popup:open(node)
+      popup:open(node)
     end
   end,
 })
@@ -71,14 +82,14 @@ vim.api.nvim_create_autocmd("User", {
   group = group,
   pattern = "DenippetChoiceSelected",
   callback = function()
-    Popup:update()
+    popup:update()
   end,
 })
 vim.api.nvim_create_autocmd("User", {
   group = group,
   pattern = "DenippetNodeLeave",
   callback = function()
-    Popup:close()
+    popup:close()
     vim.fn["ddc#custom#patch_global"]("ui", "pum")
   end,
 })
