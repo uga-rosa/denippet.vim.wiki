@@ -11,9 +11,9 @@ Here's the gist
 ```lua                                                   
 ---@class Popup
 ---@field nsid number
----@field buf? number
----@field win? number
----@field extmark? number
+---@field buf number
+---@field win number
+---@field extmark number
 local Popup = {}
                                                                        
 function Popup.new()
