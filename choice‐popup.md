@@ -1,3 +1,8 @@
+```toml
+[test]
+prefix = 'test'
+body = '${1|foo,bar,baz|} $2'
+```
 ![choice](https://github.com/uga-rosa/denippet.vim/assets/82267684/a1a641ea-2c47-4c09-a0fe-75ce05b411bc)
 
 It depends on whether you are using Vim or Neovim and what you are using as an auto-completion plugin.
