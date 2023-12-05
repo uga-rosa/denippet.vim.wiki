@@ -1,4 +1,4 @@
-![choice](https://github.com/uga-rosa/denippet.vim/assets/82267684/7e0b130a-23e5-4d66-973c-ae79a456121c)
+![choice](https://github.com/uga-rosa/denippet.vim/assets/82267684/a1a641ea-2c47-4c09-a0fe-75ce05b411bc)
 
 It depends on whether you are using Vim or Neovim and what you are using as an auto-completion plugin.
 This is an example of using ddc.vim and pum.vim with Neovim.
