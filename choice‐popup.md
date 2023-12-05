@@ -8,12 +8,7 @@ Here's the gist
 - Close the popup on `DenippetNodeLeave` if it is open, and enable auto-completion plugin.
 - Update the highlight on `DenippetChoiceSelected`.
 
-```lua                                                   
----@class Popup
----@field nsid number
----@field buf number
----@field win number
----@field extmark number
+```lua
 local Popup = {}
                                                                        
 function Popup.new()
