@@ -9,7 +9,7 @@ It depends on whether you are using Vim or Neovim and what you are using as an a
 This is an example of using ddc.vim and pum.vim with Neovim.
 
 Here's the gist
-- Check on `DenippetNodeEnter` the current node is a choice, and if so, disable the auto-completion plugin and open popup.
+- Check on `DenippetNodeEnter` that the current node is a choice, and if so, disable the auto-completion plugin and open popup.
 - Close the popup on `DenippetNodeLeave` if it is open, and enable auto-completion plugin.
 - Update the highlight on `DenippetChoiceSelected`.
 
